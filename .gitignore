@@ -1,0 +1,15 @@
+# Só o site vai para o repositório (que é público)
+CLAUDE.md
+.claude/
+ferramentas/
+.env*
+node_modules/
+__pycache__/
+
+# Originais e brutos
+*.pdf
+*.heic
+*.HEIC
+*.mov
+*.MOV
+*.psd
