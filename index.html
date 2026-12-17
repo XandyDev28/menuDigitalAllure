@@ -17,6 +17,9 @@
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
   <link rel="preload" href="fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/nome.css">
+  <link rel="stylesheet" href="css/cena.css">
+  <script src="js/cena.js" defer></script>
 </head>
 <body>
   <!-- Linhas douradas e brancas na diagonal, como no catálogo -->
@@ -25,16 +28,29 @@
     <path class="branca" d="M430 1320 820 1010M120 560-20 760M300 800 820 470"/>
   </svg>
 
-  <picture class="capa">
-    <source type="image/avif" sizes="(min-width: 50rem) and (orientation: landscape) 110vw, 115vw"
-      srcset="img/capa-milao-800.avif 800w, img/capa-milao-1400.avif 1400w, img/capa-milao-2200.avif 2200w">
-    <img src="img/capa-milao-1400.webp" sizes="(min-width: 50rem) and (orientation: landscape) 110vw, 115vw"
-      srcset="img/capa-milao-800.webp 800w, img/capa-milao-1400.webp 1400w, img/capa-milao-2200.webp 2200w"
-      width="2708" height="1467" fetchpriority="high"
-      alt="Conjunto Milão à beira da piscina: sofá curvo, duas poltronas e mesas de centro">
-  </picture>
+  <section class="cena" aria-label="Allure by WJ">
+    <div class="palco">
+      <video class="ceu" src="video/ceu.mp4" poster="img/ceu-1280.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <div class="quadro">
+        <div class="nome"><img src="img/nome-vidro.svg" alt=""></div>
+        <div class="chao">
+          <picture class="deck">
+            <source media="(max-aspect-ratio: 1/1)" type="image/avif" sizes="max(100vw, 67vh)" srcset="img/cena-deck-celular-900.avif 900w, img/cena-deck-celular-1600.avif 1600w" width="1600" height="2400">
+            <source media="(max-aspect-ratio: 1/1)" sizes="max(100vw, 67vh)" srcset="img/cena-deck-celular-900.webp 900w, img/cena-deck-celular-1600.webp 1600w" width="1600" height="2400">
+            <source type="image/avif" sizes="max(100vw, 150vh)" srcset="img/cena-deck-1280.avif 1280w, img/cena-deck-2400.avif 2400w">
+            <img src="img/cena-deck-1280.webp" sizes="max(100vw, 150vh)" srcset="img/cena-deck-1280.webp 1280w, img/cena-deck-2400.webp 2400w" width="2400" height="1600" alt="">
+          </picture>
+          <picture class="sofa">
+            <source type="image/avif" sizes="max(45vw, 67vh)" srcset="img/cena-sofa-700.avif 700w, img/cena-sofa-1400.avif 1400w">
+            <img src="img/cena-sofa-700.webp" sizes="max(45vw, 67vh)" srcset="img/cena-sofa-700.webp 700w, img/cena-sofa-1400.webp 1400w" width="1400" height="676" fetchpriority="high" alt="Sofá Milão em um deck de madeira à beira da piscina">
+          </picture>
+        </div>
+      </div>
+      <a class="botao descer" href="#menu">Ver o menu</a>
+    </div>
+  </section>
 
-  <main class="painel">
+  <main class="painel" id="menu">
     <picture>
       <source type="image/avif" srcset="img/logo-640.avif">
       <img class="logo" src="img/logo-640.webp" width="640" height="293" alt="Allure by WJ">

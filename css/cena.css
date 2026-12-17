@@ -1,0 +1,65 @@
+/* Capa em camadas: céu, ALLURE, deck e sofá. O js/cena.js escreve --p de 0 a 1 conforme a rolagem. */
+.cena { --p: 0; position: relative; height: 180vh; height: 180svh; }
+.palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #3A6BB0; }
+
+.ceu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateY(calc(var(--p) * 3%)) scale(1.08); }
+.ceu::-webkit-media-controls-start-playback-button { display: none; }
+/* luz quente perto do horizonte, para o céu combinar com o deck */
+.palco::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 30%, rgb(255 222 178 / .5) 72%); }
+
+/* Mesma moldura para nome, deck e sofá: em qualquer tela um fica preso ao outro */
+.quadro {
+  --proporcao: 1.5;
+  --descida: 138%;
+  --largura-nome: 66vw;
+  --zoom: .16;
+  --folga: 18.5%; /* do fim do deck ao pé do nome */
+  --borda-deck: 32.6%; /* altura do fim do deck, medida do pé da foto */
+  position: absolute; bottom: 0; left: 50%; z-index: 2;
+  width: max(100vw, 100vh * var(--proporcao)); width: max(100vw, 100svh * var(--proporcao));
+  aspect-ratio: var(--proporcao);
+  translate: -50%;
+}
+.nome {
+  position: absolute; left: 50%; bottom: calc(var(--borda-deck) + var(--folga));
+  width: var(--largura-nome);
+  aspect-ratio: var(--nome-proporcao);
+  transform: translate(-50%, calc(var(--p) * var(--descida))) scale(calc(1 - var(--p) * .08));
+}
+/* Vidro: desfoca o céu só dentro das letras e tira o azul dele, que deixaria o dourado cinza.
+   A cor e a sombra vêm do SVG. */
+.nome::before {
+  content: ""; position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(6px) saturate(.3) brightness(1.4);
+  backdrop-filter: blur(6px) saturate(.3) brightness(1.4);
+  -webkit-mask: var(--nome-recorte) center / 100% 100% no-repeat;
+  mask: var(--nome-recorte) center / 100% 100% no-repeat;
+}
+.nome img { position: relative; width: 100%; height: 100%; }
+.chao { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * .05)); }
+.deck img { width: 100%; }
+.sofa { position: absolute; left: 50%; bottom: 16.8%; width: 50%; translate: -50%; }
+.sofa img { width: 100%; transform-origin: 50% 94%; transform: scale(calc(1 + var(--p) * var(--zoom))); }
+.nome, .chao, .sofa img, .ceu { will-change: transform; }
+
+.descer {
+  position: absolute; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 3;
+  translate: -50%;
+  min-height: 3.25rem; padding-inline: 1.75rem; white-space: nowrap; font-size: .875rem;
+}
+
+/* Janela larga e baixa: a cena desce (corta piscina) para o nome caber acima das plantas */
+@media (min-aspect-ratio: 9/5) {
+  .quadro { bottom: -6vw; }
+  .quadro { --largura-nome: min(66vw, (97vh - 28.1vw) * var(--nome-proporcao)); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .quadro { --proporcao: .6667; --descida: 195%; --largura-nome: 94vw; --zoom: .1; --folga: 14.5%; --borda-deck: 30.6%; }
+  .sofa { width: 61%; bottom: 17.6%; }
+}
+
+@media (prefers-reduced-motion: reduce) { .cena { height: 100vh; height: 100svh; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .nome::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--marrom-escuro); }
+}

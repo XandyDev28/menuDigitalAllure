@@ -48,22 +48,15 @@ a:focus-visible { outline: 3px solid var(--marrom-escuro); outline-offset: 3px; 
 .ouro { stroke: var(--ouro); opacity: .5; }
 .branca { stroke: #fff; }
 
-/* ---------- Capa ---------- */
-.capa { position: relative; display: block; height: clamp(13rem, 54vw, 30rem); }
-.capa img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 30%;
-  -webkit-mask-image: linear-gradient(#000 62%, transparent);
-  mask-image: linear-gradient(#000 62%, transparent);
-}
-
 /* ---------- Painel ---------- */
 .painel {
   position: relative;
   width: min(100% - 2 * var(--lateral), 35rem);
-  margin: -1.5rem auto 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding-top: 2.5rem;
+  align-content: center;
   padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
   container-type: inline-size;
 }
@@ -190,18 +183,6 @@ a:focus-visible { outline: 3px solid var(--marrom-escuro); outline-offset: 3px; 
   .contato { min-height: 4rem; gap: .875rem; font-size: .8125rem; }
   .contato .icone { width: 2.125rem; height: 2.125rem; }
   .contato strong { font-size: 1.375rem; }
-}
-
-/* ---------- Tela deitada: foto de um lado, menu do outro ---------- */
-@media (min-width: 50rem) and (orientation: landscape) {
-  body { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
-  .capa { position: sticky; top: 0; height: 100vh; height: 100dvh; }
-  .capa img {
-    object-position: 6% 50%;
-    -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent);
-    mask-image: linear-gradient(90deg, #000 78%, transparent);
-  }
-  .painel { width: min(100% - 2 * var(--lateral), 33rem); margin: auto; padding-block: 1.5rem; }
 }
 
 /* Monitor grande: tudo cresce junto, porque as medidas são em rem */
