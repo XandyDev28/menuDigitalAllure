@@ -92,6 +92,18 @@ a:focus-visible { outline: 3px solid var(--marrom-escuro); outline-offset: 3px; 
 .links .icone { color: var(--marrom-escuro); }
 .links a:active { transform: scale(.97); }
 
+/* Nas páginas internas ela já nasce aberta e no topo; a página atual fica preenchida, como no e-commerce */
+.barra.interna { bottom: auto; margin: var(--margem) auto 0; }
+.interna .links { grid-template-columns: repeat(4, auto); } /* com o Home são quatro: cada um ocupa o que o nome pede */
+.links [aria-current] {
+  transform: translateY(-3px);
+  border-color: var(--marrom);
+  background: var(--marrom);
+  color: #fff;
+  box-shadow: 0 .35rem .9rem rgb(127 80 39 / .45), 0 0 1rem rgb(127 80 39 / .3);
+}
+.links [aria-current] .icone { color: inherit; }
+
 /* ---------- Conteúdo ---------- */
 .painel {
   position: relative;
@@ -168,6 +180,14 @@ h2 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem); }
 .contato .icone { color: var(--marrom-escuro); }
 .contato strong { display: block; color: var(--marrom); font: 600 1.125rem/1.2 "Playfair Display", serif; }
 
+/* Curva contínua da Apple ("squircle") nos cantos, onde o navegador já sabe desenhar; nos outros fica o arco comum.
+   A curva contínua parece menos redonda, por isso o raio cresce junto. Pílulas e círculos ficam de fora. */
+@supports (corner-shape: squircle) {
+  .video, .local iframe, .contatos, .contato { corner-shape: squircle; }
+  .video, .local iframe { border-radius: 2.75rem; }
+  .contatos { --raio: 2.5rem; }
+}
+
 /* ---------- Telas ---------- */
 @media (max-width: 35rem) {
   .barra { --altura: 4rem; }
@@ -204,7 +224,7 @@ h2 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem); }
 
 /* ---------- Mouse: no hover, levanta e acende uma linha fina em volta ---------- */
 @media (hover: hover) {
-  .links a:hover { transform: translateY(-2px); border-color: var(--marrom); box-shadow: 0 0 .6rem rgb(127 80 39 / .35); }
+  .links a:not([aria-current]):hover { transform: translateY(-2px); border-color: var(--marrom); box-shadow: 0 0 .6rem rgb(127 80 39 / .35); }
   .fechada:hover { border-color: var(--marrom); }
   .contato:hover { background-color: #fffdf9; }
 }

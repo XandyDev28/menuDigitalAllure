@@ -1,0 +1,110 @@
+.acabamentos {
+  position: relative;
+  display: grid;
+  gap: clamp(3rem, 7vw, 5rem);
+  padding: 2rem var(--lateral) 3rem;
+  /* manchas quentes a cada trecho da página: sem elas o vidro não teria o que deixar passar */
+  background:
+    radial-gradient(26rem 20rem at 12% 22%, rgb(210 150 90 / .38), transparent 70%),
+    radial-gradient(30rem 22rem at 90% 52%, rgb(214 168 110 / .42), transparent 70%),
+    radial-gradient(24rem 18rem at 36% 84%, rgb(190 120 70 / .24), transparent 70%);
+  background-size: 100% 80rem;
+}
+.acabamentos > section { width: 100%; max-width: 64rem; margin-inline: auto; scroll-margin-top: 6.5rem; }
+
+/* ---------- Abertura ---------- */
+.topo { display: grid; gap: 2rem; align-items: center; }
+.topo p { margin-top: 1rem; line-height: 1.65; text-wrap: pretty; }
+.topo picture img { width: 100%; border-radius: 1.75rem; box-shadow: var(--vidro-sombra); }
+.inicio { display: inline-block; margin-bottom: 1.5rem; }
+.inicio img { width: 6.5rem; }
+.atalhos { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.atalhos a { padding-block: .625rem; color: var(--marrom); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ouro); text-underline-offset: .3em; }
+
+/* ---------- Cartões ---------- */
+.grade { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+.amostra {
+  --raio: 2rem;
+  --espaco: .75rem;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  padding: var(--espaco);
+  border: 1px solid rgb(255 255 255 / .7);
+  border-radius: var(--raio);
+  background: linear-gradient(145deg, rgb(255 253 250 / .62), rgb(255 250 243 / .26));
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: var(--vidro-brilho), 0 18px 40px -16px rgb(107 69 38 / .34);
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button.amostra { cursor: pointer; }
+button.amostra:focus-visible, .fechar:focus-visible { outline: 3px solid var(--marrom-escuro); outline-offset: 3px; }
+.quadro-amostra { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
+.quadro-amostra img { width: 92%; filter: drop-shadow(0 14px 16px rgb(60 34 14 / .3)); }
+/* Tinta: a cor pura do mostruário, no quadro todo. Canto de dentro = canto de fora - espaço - borda */
+.tinta .quadro-amostra { border-radius: calc(var(--raio) - var(--espaco) - 1px); background: var(--cor); }
+.legenda { position: relative; z-index: 2; display: block; padding: .875rem 0 .375rem; font-size: 1rem; }
+.legenda strong, .modal h2 strong { color: var(--marrom); font: 600 1.5rem/1 "Playfair Display", serif; font-variant-numeric: lining-nums; }
+
+/* Água: só nos cartões de corda, por baixo dela, que fica intacta */
+.agua { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.tinta .agua { display: none; } /* o modal é o mesmo para corda e tinta */
+
+/* ---------- Modal ---------- */
+.modal {
+  width: min(100vw - 2 * var(--lateral), 100svh - 13rem, 40rem);
+  max-width: none; max-height: none;
+  margin: auto;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--texto);
+}
+.modal::backdrop { background: rgb(240 228 214 / .7); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.modal h2 { margin-bottom: 1.25rem; font: 500 1.125rem/1 "Montserrat", sans-serif; color: var(--texto); text-align: center; }
+.modal h2 strong { display: block; margin-top: .5rem; font-size: clamp(2.75rem, 8vw, 3.75rem); }
+.modal .amostra { --raio: 2.5rem; --espaco: 1rem; view-transition-name: amostra; }
+.fechar {
+  display: grid; place-items: center;
+  width: 3.25rem; height: 3.25rem; margin: 1.25rem auto 0;
+  border: 1px solid rgb(200 155 123 / .25); border-radius: 50%;
+  background: rgb(255 255 255 / .86);
+  box-shadow: 0 10px 30px -5px rgb(52 30 20 / .16);
+  color: var(--marrom-escuro);
+  cursor: pointer;
+}
+.fechar svg { width: 1.5rem; }
+html:has(.modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
+::view-transition-group(amostra) { animation-duration: .5s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-old(amostra) { animation-duration: .15s; } /* a legenda do cartão some logo, sem fantasma */
+
+@supports (corner-shape: squircle) {
+  .topo picture img, .amostra, .tinta .quadro-amostra { corner-shape: squircle; }
+  .topo picture img { border-radius: 2.75rem; }
+  .amostra { --raio: 3.25rem; }
+  .modal .amostra { --raio: 4rem; }
+}
+
+@media (min-width: 40rem) {
+  .grade { grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 3vw, 2rem); }
+}
+@media (min-width: 56rem) {
+  .topo { grid-template-columns: 1fr 1.6fr; gap: 3rem; }
+}
+@media (hover: hover) {
+  .amostra { transition: border-color .3s, box-shadow .3s; }
+  button.amostra:hover { border-color: #fff; box-shadow: var(--vidro-brilho), 0 22px 46px -14px rgb(107 69 38 / .46); }
+  .fechar:hover { border-color: var(--marrom); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .amostra { border-color: #A9804F; background: #FFFAF3; }
+  .modal::backdrop { background: #F0E4D6; }
+}
