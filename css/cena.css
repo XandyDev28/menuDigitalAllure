@@ -42,12 +42,6 @@
 .sofa img { width: 100%; transform-origin: 50% 94%; transform: scale(calc(1 + var(--p) * var(--zoom))); }
 .nome, .chao, .sofa img, .ceu { will-change: transform; }
 
-.descer {
-  position: absolute; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 3;
-  translate: -50%;
-  min-height: 3.25rem; padding-inline: 1.75rem; white-space: nowrap; font-size: .875rem;
-}
-
 /* Janela larga e baixa: a cena desce (corta piscina) para o nome caber acima das plantas */
 @media (min-aspect-ratio: 9/5) {
   .quadro { bottom: -6vw; }
